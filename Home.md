@@ -34,11 +34,12 @@ var dt_odata = dt.odata();
 
 ## Manual initialization
 
+Column search row may not displayed if used in this method.
+
 ```javascript
 // Settings
 var dt_settings = 
 {
-	dom: "lCtipO",
 	columns: [
 		{ data: "Name", searchMethod: "contains" },
 		{ data: "Age", type: "number" },
@@ -57,5 +58,8 @@ var od_settings =
 
 // OData initialisation
 $.fn.DataTable.OData(dt, od_settings);
+
+// To display column search inputs row
+$dt.odata().searchColumnAddInputs();
 
 ```
