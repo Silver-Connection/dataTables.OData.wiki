@@ -1,63 +1,102 @@
-# Settings
+Welcome to the dataTables.OData wiki!
 
-DataTabled OData plugin options
+# Initialisation
 
-## General
+1. Add the keyword 'O' in dataTables dom settings
+2. Add OData settings to dataTbales initialisation settings
+3. Add columns settings 
 
-General options
-
-### Url
-
-| Setting       | Type          | Default| Requiered | Sample |
-| ------------- |:-------------:| ------:| ---------:| ------:|
-| url           | string        | emtpy  | **true**  | '/odata/NorthwindModel' |
-
-This is used as base url for every ajax request. This option is requiered
-
-### Order
-
-| Setting       | Type          | Default|
-| ------------- |:-------------:| ------:|
-| queryOrder    | boolean       | true   |
-
-Whether the odata $order parameter is supported or not
-
-### Select
-
-| Setting       | Type          | Default|
-| ------------- |:-------------:| ------:|
-| querySelect   | boolean       | true   |
-
-Whether the odata $select parameter is supported or not. Turn on for less overhead.
-
-### OData Operators
-
-| Setting       | Type          | Default|
-| ------------- |:-------------:| ------:|
-| mapOperators  | string[]      | ODataComparisonOperatorsMap   |
-
-You can set custom compare operator if you like. The array must match the postions of the original map. This use mainly used for column search. 
-The default search input would be: "> 16" instead of 'gt 16'
+## Automatic initialization
 
 ```javascript
-// Included maps
-var ODataComparisonOperators    = ["eq", "ne", "gt", "ge", "lt", "le", "has"];
-var ODataComparisonOperatorsMap = ["==", "!=", ">",  ">=",  "<", "<=", "has"];
+// Settings
+var dt_settings = 
+{
+	dom: "lCtipO",
+	columns: [
+		{ data: "Name", searchMethod: "contains" },
+		{ data: "Age", type: "number" },
+		{ data: "Dogs", type: "number" },
+	],
+	odata: {
+		url: "/odata/service",
+	},
+	processing: true,
+	serverSide: true,
+	stateSave: true,
+};
+
+// DT initialisation
+var dt = $("#table").DataTables(dt_settings);
+
+// Get DataTablesOData instance
+var dt_odata = dt.odata();
 
 ```
-### Column Search 
 
-| Setting       | Type          | Default| Options|
-| ------------- |:-------------:| ------:| ------:|
-| searchColumns | boolean       | true   ||
-| searchColumnsPlace | string   | `thead`| `thead` / `tfoot`|
+## Manual initialization
 
-Whether column search is enabled or not. If is enabled a input for every column is created.
-You can control the place of the input row with the searchColumnsPlace paramter.
+```javascript
+// Settings
+var dt_settings = 
+{
+	dom: "lCtipO",
+	columns: [
+		{ data: "Name", searchMethod: "contains" },
+		{ data: "Age", type: "number" },
+		{ data: "Dogs", type: "number" },
+	],
+	...
+};
 
-## Column
+// DT initialisation
+var dt = $("#table").DataTables(dt_settings);
 
-This option are set for every column. 
+var od_settings = 
+{
+	url: "/odata/service",
+},
 
+// OData initialisation
+$.fn.DataTable.OData(dt, od_settings);
 
+```
+# Options
 
+## Column Options 
+
+This plugin also expands the dataTables column initialization options. Important and new setting:
+
+```javascript
+
+// Column settings
+{
+        /**
+        * Column name
+        */
+        name?: string;
+        
+        /**
+        * Column data name
+        */
+        data?: string;
+        
+        /**
+        * Column data type. ext: number
+        */
+        type?: string;
+        
+        /**
+        * NEW OData search method. Test ones: contains / endswith / startswith 
+        */
+        searchMethod?: string;
+}
+
+var col_settings = 
+[
+    { data: "Name", searchMethod: "contains" },
+    { data: "Age", type: "number" },
+    { data: "Dogs", type: "number" },
+];
+
+```
