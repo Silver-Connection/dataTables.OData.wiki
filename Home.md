@@ -6,7 +6,7 @@ Welcome to the dataTables.OData wiki!
 2. Add OData settings to dataTbales initialisation settings
 3. Add columns settings 
 
-## Basic initialisation
+## Automatic initialisation
 
 ```javascript
 // Settings
