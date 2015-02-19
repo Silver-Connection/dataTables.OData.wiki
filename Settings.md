@@ -114,7 +114,7 @@ var search = 123456;
 dt.columns[1].search(search);
 
 // The query will look like this
-$filter=Phone contains(123456) and ...
+$filter=contains(Phone, 123456) and ...
 
 ```
 ### Name / Data
