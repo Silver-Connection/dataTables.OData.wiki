@@ -1,147 +1,63 @@
-Welcome to the dataTables.OData wiki!
+# Settings
 
-# Initialisation
+DataTabled OData plugin options
 
-1. Add the keyword 'O' in dataTables dom settings
-2. Add OData settings to dataTbales initialisation settings
-3. Add columns settings 
+## General
 
-## Automatic initialization
+General options
 
-```javascript
-// Settings
-var dt_settings = 
-{
-	dom: "lCtipO",
-	columns: [
-		{ data: "Name", searchMethod: "contains" },
-		{ data: "Age", type: "number" },
-		{ data: "Dogs", type: "number" },
-	],
-	odata: {
-		url: "/odata/service",
-	},
-	processing: true,
-	serverSide: true,
-	stateSave: true,
-};
+### Url
 
-// DT initialisation
-var dt = $("#table").DataTables(dt_settings);
+| Setting       | Type          | Default| Requiered | Sample |
+| ------------- |:-------------:| ------:| ---------:| ------:|
+| url           | string        | emtpy  | **true**  | '/odata/NorthwindModel' |
 
-// Get DataTablesOData instance
-var dt_odata = dt.odata();
+This is used as base url for every ajax request. This option is requiered
 
-```
+### Order
 
-## Manual initialization
+| Setting       | Type          | Default|
+| ------------- |:-------------:| ------:|
+| queryOrder    | boolean       | true   |
 
-```javascript
-// Settings
-var dt_settings = 
-{
-	dom: "lCtipO",
-	columns: [
-		{ data: "Name", searchMethod: "contains" },
-		{ data: "Age", type: "number" },
-		{ data: "Dogs", type: "number" },
-	],
-	...
-};
+Whether the odata $order parameter is supported or not
 
-// DT initialisation
-var dt = $("#table").DataTables(dt_settings);
+### Select
 
-var od_settings = 
-{
-	url: "/odata/service",
-},
+| Setting       | Type          | Default|
+| ------------- |:-------------:| ------:|
+| querySelect   | boolean       | true   |
 
-// OData initialisation
-$.fn.DataTable.OData(dt, od_settings);
+Whether the odata $select parameter is supported or not. Turn on for less overhead.
 
-```
-# Options
+### OData Operators
 
-## General Options 
+| Setting       | Type          | Default|
+| ------------- |:-------------:| ------:|
+| mapOperators  | string[]      | ODataComparisonOperatorsMap   |
+
+You can set custom compare operator if you like. The array must match the postions of the original map. This use mainly used for column search. 
+The default search input would be: "> 16" instead of 'gt 16'
 
 ```javascript
-
-var od_settings =
-{
-        /**
-        * Base url for ajax query
-        */
-        url: string;
-
-        /**
-        * Use odata $order in ajax get
-        */
-        queryOrder?: boolean;
-
-        /**
-        * Use odata $select in ajax get
-        */
-        querySelect?: boolean;
-
-        /**
-        * OData operator map
-        */
-        mapOperators?: string[];
-
-        /**
-        * Enable column search,
-        */
-        searchColumns?: boolean;
-
-        /**
-        * Where to insert the search inputs: thead / tfoot
-        */
-        searchColumnsPlace?: string;
-
-        /**
-        * Callback function, is triggerd on successfull ajax
-        */
-        callback(odata: DataTableOData.Init): void;
-}
+// Included maps
+var ODataComparisonOperators    = ["eq", "ne", "gt", "ge", "lt", "le", "has"];
+var ODataComparisonOperatorsMap = ["==", "!=", ">",  ">=",  "<", "<=", "has"];
 
 ```
+### Column Search 
 
-## Column Options 
+| Setting       | Type          | Default| Options|
+| ------------- |:-------------:| ------:| ------:|
+| searchColumns | boolean       | true   ||
+| searchColumnsPlace | string   | `thead`| `thead` / `tfoot`|
 
-This plugin also expands the dataTables column initialization options. Important and new setting:
+Whether column search is enabled or not. If is enabled a input for every column is created.
+You can control the place of the input row with the searchColumnsPlace paramter.
 
-```javascript
+## Column
 
-// Column settings
-{
-        /**
-        * Column name
-        */
-        name?: string;
-        
-        /**
-        * Column data name
-        */
-        data?: string;
-        
-        /**
-        * Column data type. ext: number
-        */
-        type?: string;
-        
-        /**
-        * NEW OData search method. Test ones: contains / endswith / startswith 
-        */
-        searchMethod?: string;
-}
+This option are set for every column. 
 
-var col_settings = 
-[
-    { data: "Name", searchMethod: "contains" },
-    { data: "Age", type: "number" },
-    { data: "Dogs", type: "number" },
-];
 
-```
 
