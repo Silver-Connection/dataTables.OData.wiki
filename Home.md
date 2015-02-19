@@ -60,6 +60,6 @@ var od_settings =
 $.fn.DataTable.OData(dt, od_settings);
 
 // To display column search inputs row
-$dt.odata().searchColumnAddInputs();
+dt.odata().searchColumnAddInputs();
 
 ```
