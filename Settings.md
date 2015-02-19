@@ -78,7 +78,7 @@ or
 
 ```
 
-### Search Mathod
+### Search Method
 
 | Setting       | Type          | Default| Options|
 | ------------- |:-------------:| ------:| ------:|
