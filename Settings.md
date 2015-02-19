@@ -1,3 +1,5 @@
+# Settings
+
 DataTabled OData plugin options. You can load a object with the default settings
 
 ```javascript
@@ -61,8 +63,8 @@ $filter=Name eq 'Peter' and ...
 
 ```javascript
 // Included maps
-var ODataComparisonOperators    = ["eq", "ne", "gt", "ge", "lt", "le", "has"];
-var ODataComparisonOperatorsMap = ["==", "!=", ">",  ">=",  "<", "<=", "has"];
+DataTableOData.ODataComparisonOperators    = ["eq", "ne", "gt", "ge", "lt", "le", "has"];
+DataTableOData.ODataComparisonOperatorsMap = ["==", "!=", ">",  ">=",  "<", "<=", "has"];
 ```
 
 ### Column Search 
