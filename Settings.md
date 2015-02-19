@@ -138,3 +138,5 @@ This settings are build in DataTables options
 | type          | string        | empty  |
 
 Type of the column data. If this is not a numeric/number type than on a column search the value will be escaped 
+
+This setting is a build in DataTables option
