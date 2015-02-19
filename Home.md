@@ -37,7 +37,7 @@ var dt_odata = dt.odata();
 Column search row may not displayed if used in this method.
 
 ```javascript
-// Settings
+// DT Settings
 var dt_settings = 
 {
 	columns: [
@@ -51,6 +51,7 @@ var dt_settings =
 // DT initialisation
 var dt = $("#table").DataTables(dt_settings);
 
+// OData settings
 var od_settings = 
 {
 	url: "/odata/service",
