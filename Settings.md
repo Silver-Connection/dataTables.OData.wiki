@@ -66,13 +66,44 @@ You can control the place of the input row with the searchColumnsPlace paramter.
 This option are set for every column. 
 Exsample:
 ```javascript
-// Default settings
-var default  = new DataTableOData.Settings();
-var default  = new DataTableOData.Settings('url');
+// Colum names 
+{ data: "Name" },
+or
+{ name: "Name" },
+
+// samples
+{ data: "Name", type: "number", searchMethod: "contains" },
+{ data: "Age", type: "number" },
+{ data: "Dogs", type: "number" },
+
 ```
 
 ### Search Mathod
 
 | Setting       | Type          | Default| Options|
 | ------------- |:-------------:| ------:| ------:|
-| searchMethod  | boolean       | true   ||
+| searchMethod  | string        | empty  | contains / endswith / startswith |
+
+If this is set the input value is placed inside this function. So no other operators are allowed in the search string.
+
+### Name / Data
+
+You can use the name and / or data option in the column settings. The difference is that dataTables uses internaly a array for the columns if the data paramter is missing.
+This means that the result from a OData request must exact match the order and the count of the columns in the table. This only wokrs if the OData $select method is supported. Best is you set both, then you can alway choose this via a flag.
+
+If the OData method $select is not supported then you have to use the data paramter, as the resault set may not match the column order and count of your table.
+
+| Setting       | Type          | Default| Info |
+| ------------- |:-------------:| ------:| ------:|
+| name          | string        | empty  | If only name is passed than it has to match the OData property name |
+| data          | string        | empty  | OData property name |
+
+This settings are build in DataTables options
+
+### Type
+
+| Setting       | Type          | Default|
+| ------------- |:-------------:| ------:|
+| type          | string        | empty  |
+
+Type of the column data. If this is not a numeric/number type than on a column search the value will be escaped
