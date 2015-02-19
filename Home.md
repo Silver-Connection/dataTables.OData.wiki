@@ -1,12 +1,10 @@
-Welcome to the dataTables.OData wiki!
-
 # Initialisation
+
+## Automatic initialization
 
 1. Add the keyword 'O' in dataTables dom settings
 2. Add OData settings to dataTbales initialisation settings
 3. Add columns settings 
-
-## Automatic initialization
 
 ```javascript
 // Settings
