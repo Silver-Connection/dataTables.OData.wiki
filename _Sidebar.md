@@ -2,4 +2,4 @@
 
 [Settings](https://github.com/Silver-Connection/dataTables.OData/wiki/Settings)
 
-[Method](#)
+[Methods](#)
