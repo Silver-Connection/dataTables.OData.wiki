@@ -1,5 +1,3 @@
-# Settings
-
 DataTabled OData plugin options. You can load a object with the default settings
 
 ```javascript
